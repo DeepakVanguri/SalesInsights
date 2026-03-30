@@ -1,0 +1,31 @@
+customer_id,name,city,state,segment
+1,Anil Kumar,Hyderabad,Telangana,Premium
+2,Priya Sharma,Mumbai,Maharashtra,Regular
+3,Rahul Verma,Bangalore,Karnataka,Premium
+4,Sneha Reddy,Chennai,Tamil Nadu,Premium
+5,Vikram Singh,Delhi,Delhi,Regular
+6,Deepika Nair,Kochi,Kerala,Premium
+7,Arjun Patel,Ahmedabad,Gujarat,Regular
+8,Kavita Iyer,Coimbatore,Tamil Nadu,Regular
+9,Rajesh Gupta,Noida,Uttar Pradesh,Premium
+10,Meena Joshi,Pune,Maharashtra,Regular
+11,Suresh Rao,Visakhapatnam,Andhra Pradesh,Regular
+12,Ananya Das,Kolkata,West Bengal,Premium
+13,Kiran Mehta,Surat,Gujarat,Regular
+14,Divya Pillai,Thiruvananthapuram,Kerala,Premium
+15,Amit Tiwari,Lucknow,Uttar Pradesh,Regular
+16,Pooja Bhatt,Jaipur,Rajasthan,Premium
+17,Sanjay Mishra,Indore,Madhya Pradesh,Regular
+18,Ritu Agarwal,Agra,Uttar Pradesh,Premium
+19,Naveen Choudhary,Chandigarh,Haryana,Regular
+20,Lakshmi Menon,Thrissur,Kerala,Premium
+21,Harish Pandey,Varanasi,Uttar Pradesh,Regular
+22,Swati Deshmukh,Nagpur,Maharashtra,Premium
+23,Manoj Saxena,Kanpur,Uttar Pradesh,Regular
+24,Nisha Kulkarni,Nashik,Maharashtra,Regular
+25,Gaurav Jain,Udaipur,Rajasthan,Premium
+26,Simran Kaur,Amritsar,Punjab,Premium
+27,Rohit Bansal,Ludhiana,Punjab,Regular
+28,Preeti Sinha,Patna,Bihar,Premium
+29,Varun Thakur,Shimla,Himachal Pradesh,Regular
+30,Megha Bose,Bhubaneswar,Odisha,Regular

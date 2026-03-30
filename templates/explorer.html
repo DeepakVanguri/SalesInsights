@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Explorer — SalesInsight Star Schema</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="nav-brand">
+                <svg viewBox="0 0 28 28" fill="none"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <div class="nav-links">
+                <a href="/">Platform</a>
+                <a href="/dashboard">Dashboard</a>
+                <a href="/explorer" style="color:var(--blue);">Data Explorer</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/dashboard" class="btn btn-secondary btn-sm">← Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <div class="breadcrumb"><a href="/">Home</a> / <strong>Data Explorer</strong></div>
+                <h2>Star Schema Tables</h2>
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin:0;">Browse the dimension and fact tables created by the pipeline.</p>
+        </div>
+
+        <!-- Schema Summary Cards -->
+        <div class="grid grid-4 fade-up" style="margin-bottom:24px;" id="schemaSummary">
+            <div class="kpi-card">
+                <div class="kpi-label">Fact Sales</div>
+                <div class="kpi-value orders" id="countFact">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Dim Customers</div>
+                <div class="kpi-value" id="countCustomers">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Dim Products</div>
+                <div class="kpi-value" id="countProducts">—</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Dim Time</div>
+                <div class="kpi-value" id="countTime">—</div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="fade-up">
+            <div class="tab-bar">
+                <button class="tab-btn active" data-table="fact_sales">Fact: Sales</button>
+                <button class="tab-btn" data-table="dim_customers">Dim: Customers</button>
+                <button class="tab-btn" data-table="dim_products">Dim: Products</button>
+                <button class="tab-btn" data-table="dim_time">Dim: Time</button>
+            </div>
+            <div class="data-table-wrap" style="max-height:500px;overflow:auto;">
+                <table class="data-table">
+                    <thead><tr id="schemaTableHead"></tr></thead>
+                    <tbody id="schemaTableBody">
+                        <tr><td colspan="20" style="text-align:center;padding:40px;color:var(--text-muted);">Select a table to view data</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Star Schema Visual Reference -->
+        <div class="fade-up" style="margin-top:40px;margin-bottom:40px;">
+            <h3 style="margin-bottom:16px;">Schema Relationship Diagram</h3>
+            <div class="schema-diagram">
+                <div class="schema-dims">
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_customers</div>
+                        <div class="tbl-body">
+                            <div>🔑 customer_id (PK)</div>
+                            <div>customer_name</div>
+                            <div>city | state | region</div>
+                            <div>segment</div>
+                        </div>
+                    </div>
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_products</div>
+                        <div class="tbl-body">
+                            <div>🔑 product_id (PK)</div>
+                            <div>product_name</div>
+                            <div>category</div>
+                            <div>cost_price | selling_price</div>
+                        </div>
+                    </div>
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_time</div>
+                        <div class="tbl-body">
+                            <div>🔑 time_id (PK)</div>
+                            <div>order_date</div>
+                            <div>year | month | day</div>
+                            <div>week | quarter | day_name</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="schema-connector">▼ &nbsp;&nbsp; ▼ &nbsp;&nbsp; ▼</div>
+                <div class="schema-table fact">
+                    <div class="tbl-header">fact_sales (Fact Table)</div>
+                    <div class="tbl-body">
+                        <div>🔑 order_id (PK)</div>
+                        <div>🔗 customer_id → dim_customers</div>
+                        <div>🔗 product_id → dim_products</div>
+                        <div>🔗 time_id → dim_time</div>
+                        <div>quantity | revenue | profit | discounted_price</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="nav-brand" style="font-size:1rem;">
+                <svg viewBox="0 0 28 28" fill="none" style="width:20px;height:20px;"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <span>&copy; 2026 SalesInsight Pipeline</span>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Load schema row counts
+        fetch('/api/status').then(r => r.json()).then(data => {
+            if (data.loaded) {
+                document.getElementById('countFact').textContent = data.fact_sales;
+                document.getElementById('countCustomers').textContent = data.dim_customers;
+                document.getElementById('countProducts').textContent = data.dim_products;
+                document.getElementById('countTime').textContent = data.dim_time;
+            }
+        });
+    </script>
+</body>
+</html>

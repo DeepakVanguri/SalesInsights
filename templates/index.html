@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalesInsight — Data Pipeline for Business Intelligence</title>
+    <meta name="description" content="Transform fragmented sales data into structured analytics with an automated ETL pipeline.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="nav-brand">
+                <svg viewBox="0 0 28 28" fill="none"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <div class="nav-links">
+                <a href="#pipeline">Pipeline</a>
+                <a href="#features">Features</a>
+                <a href="#schema">Data Model</a>
+                <a href="#impact">Impact</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/dashboard" class="btn btn-secondary btn-sm">Dashboard</a>
+                <button id="openUploadModal" class="btn btn-primary btn-sm">Upload Data</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="hero">
+        <div class="container">
+            <div class="fade-up">
+                <p style="font-size:0.85rem;color:rgba(255,255,255,0.5);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:12px;font-weight:500;">Data Engineering Pipeline</p>
+                <h1>Raw Sales Data to<br>Business Intelligence</h1>
+                <p class="subtext">Ingest fragmented CSV data from multiple sources, clean and transform it through an automated ETL pipeline, and serve structured analytics on a real-time dashboard.</p>
+                <div class="cta-group">
+                    <button id="openUploadModal2" class="btn btn-primary btn-lg">Upload CSV Data</button>
+                    <a href="/dashboard" class="btn btn-outline btn-lg">View Dashboard →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Statement -->
+    <section class="section" id="problem">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>The Challenge</h2>
+                <p class="section-subtitle">Organizations face critical data challenges that impact decision-making.</p>
+            </div>
+            <div class="grid grid-4" style="margin-top:40px;">
+                <div class="card fade-up">
+                    <div class="card-icon navy">📁</div>
+                    <h3>Fragmented Data</h3>
+                    <p>Orders, customers, and products scattered across disconnected sources.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon blue">⚠</div>
+                    <h3>Poor Data Quality</h3>
+                    <p>Missing values, duplicates, and inconsistent formats corrupt metrics.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon teal">⏱</div>
+                    <h3>Manual Reporting</h3>
+                    <p>Hours wasted joining spreadsheets and generating reports manually.</p>
+                </div>
+                <div class="card fade-up">
+                    <div class="card-icon warn">📉</div>
+                    <h3>No Analytics System</h3>
+                    <p>Decisions based on gut feeling instead of data-driven insights.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pipeline Architecture -->
+    <section class="section" id="pipeline" style="background:var(--surface);">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>End-to-End Pipeline Architecture</h2>
+                <p class="section-subtitle">A structured flow from raw data ingestion to analytics-ready dashboards.</p>
+            </div>
+            <div class="pipeline-flow fade-up" style="margin-top:40px;">
+                <div class="pipe-step">
+                    <div class="step-circle">📄</div>
+                    <span class="step-label">CSV Sources</span>
+                </div>
+                <div class="pipe-arrow"></div>
+                <div class="pipe-step">
+                    <div class="step-circle">📥</div>
+                    <span class="step-label">Ingestion</span>
+                </div>
+                <div class="pipe-arrow"></div>
+                <div class="pipe-step">
+                    <div class="step-circle">🗄</div>
+                    <span class="step-label">Raw Storage</span>
+                </div>
+                <div class="pipe-arrow"></div>
+                <div class="pipe-step">
+                    <div class="step-circle">⚙</div>
+                    <span class="step-label">ETL Transform</span>
+                </div>
+                <div class="pipe-arrow"></div>
+                <div class="pipe-step">
+                    <div class="step-circle">🏢</div>
+                    <span class="step-label">Data Warehouse</span>
+                </div>
+                <div class="pipe-arrow"></div>
+                <div class="pipe-step">
+                    <div class="step-circle">📊</div>
+                    <span class="step-label">Analytics</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Processing Features -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>Data Processing Capabilities</h2>
+                <p class="section-subtitle">Nine transformation stages ensure data quality and analytical readiness.</p>
+            </div>
+            <div class="grid grid-3" style="margin-top:40px;">
+                <div class="feature-card fade-up">
+                    <h4>1. Data Cleaning</h4>
+                    <p>Remove duplicates, handle missing values, fix data types. Convert order_date to datetime, remove null customer_id.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>2. Data Joining</h4>
+                    <p>Combine Orders + Customers + Products into a single unified analytical dataset via relational joins.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>3. Derived Columns</h4>
+                    <p>Revenue = quantity × selling_price. Profit = revenue − cost. Discounted price computed per order.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>4. Time Transformations</h4>
+                    <p>Extract year, month, day, week, and quarter from order dates for multi-level trend analysis.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>5. Aggregations</h4>
+                    <p>Total revenue by category, sales by region, monthly sales trends — precomputed for fast querying.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>6. Data Enrichment</h4>
+                    <p>Add customer segments, product categories, and geographic region mapping (state → North/South/East/West).</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>7. Filtering</h4>
+                    <p>Remove invalid transactions with negative quantities or amounts. Retain only valid business records.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>8. Normalization</h4>
+                    <p>Standardize city/state names to Title Case. Format all currency values to 2 decimal places.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <h4>9. Star Schema</h4>
+                    <p>Model data into fact_sales + dim_customers + dim_products + dim_time for analytical querying.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Star Schema Data Model -->
+    <section class="section" id="schema" style="background:var(--surface);">
+        <div class="container">
+            <div class="text-center fade-up">
+                <h2>Star Schema Data Model</h2>
+                <p class="section-subtitle">Analytics-optimized relational model with fact and dimension tables.</p>
+            </div>
+            <div class="schema-diagram fade-up" style="margin-top:40px;">
+                <div class="schema-dims">
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_customers</div>
+                        <div class="tbl-body">
+                            <div>🔑 customer_id</div>
+                            <div>customer_name</div>
+                            <div>city</div>
+                            <div>state</div>
+                            <div>region</div>
+                            <div>segment</div>
+                        </div>
+                    </div>
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_products</div>
+                        <div class="tbl-body">
+                            <div>🔑 product_id</div>
+                            <div>product_name</div>
+                            <div>category</div>
+                            <div>cost_price</div>
+                            <div>selling_price</div>
+                        </div>
+                    </div>
+                    <div class="schema-table dim">
+                        <div class="tbl-header">dim_time</div>
+                        <div class="tbl-body">
+                            <div>🔑 time_id</div>
+                            <div>order_date</div>
+                            <div>year / month / day</div>
+                            <div>week / quarter</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="schema-connector">▼ &nbsp; ▼ &nbsp; ▼</div>
+                <div class="schema-table fact">
+                    <div class="tbl-header">fact_sales</div>
+                    <div class="tbl-body">
+                        <div>🔑 order_id</div>
+                        <div>🔗 customer_id → dim_customers</div>
+                        <div>🔗 product_id → dim_products</div>
+                        <div>🔗 time_id → dim_time</div>
+                        <div>quantity &nbsp;|&nbsp; revenue &nbsp;|&nbsp; profit</div>
+                        <div>discount &nbsp;|&nbsp; discounted_price</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Business Impact -->
+    <section class="section" id="impact">
+        <div class="container text-center">
+            <div class="fade-up">
+                <h2>Business Impact</h2>
+                <p class="section-subtitle">Tangible outcomes from a unified data pipeline.</p>
+            </div>
+            <div class="tag-group fade-up" style="margin-top:32px;">
+                <span class="tag">💰 Revenue Visibility</span>
+                <span class="tag">📦 Inventory Optimization</span>
+                <span class="tag">👥 Customer Insights</span>
+                <span class="tag">⚡ Faster Decision Making</span>
+                <span class="tag">🔄 Operational Efficiency</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section" id="cta">
+        <div class="container fade-up">
+            <h2>Ready to Transform Your Sales Data?</h2>
+            <p>Upload your CSV files and see the pipeline in action.</p>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button id="openUploadModal3" class="btn btn-primary btn-lg">Get Started</button>
+                <a href="/explorer" class="btn btn-outline btn-lg">Explore Data Model</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="nav-brand" style="font-size:1rem;">
+                <svg viewBox="0 0 28 28" fill="none" style="width:20px;height:20px;"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <span>&copy; 2026 SalesInsight Pipeline. Built with Python &amp; Pandas.</span>
+        </div>
+    </footer>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3>Run Data Pipeline</h3>
+                    <p class="modal-desc">Upload your three CSV source files to execute the ETL pipeline.</p>
+                </div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>Orders CSV</label>
+                    <input type="file" id="ordersFile" accept=".csv" required>
+                </div>
+                <div class="form-group">
+                    <label>Customers CSV</label>
+                    <input type="file" id="customersFile" accept=".csv" required>
+                </div>
+                <div class="form-group">
+                    <label>Products CSV</label>
+                    <input type="file" id="productsFile" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;" id="submitBtn">Execute Pipeline</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

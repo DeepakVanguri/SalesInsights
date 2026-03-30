@@ -1,0 +1,16 @@
+product_id,product_name,category,cost_price,selling_price
+101,Laptop Pro,Electronics,45000,65000
+102,Smartphone X,Electronics,18000,28000
+103,Wireless Earbuds,Accessories,1200,2500
+104,Tablet Ultra,Electronics,22000,35000
+105,Smartwatch Elite,Wearables,5000,9500
+106,Bluetooth Speaker,Accessories,1800,3500
+107,Gaming Mouse,Peripherals,800,1800
+108,Mechanical Keyboard,Peripherals,2500,5000
+109,USB-C Hub,Accessories,1500,3000
+110,Webcam HD,Peripherals,2000,4500
+111,Power Bank,Accessories,600,1500
+112,Fitness Tracker,Wearables,1800,3500
+113,Portable SSD,Storage,4000,7500
+114,Monitor 27inch,Electronics,15000,24000
+115,Desk Lamp Smart,Home Office,1200,2500

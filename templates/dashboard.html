@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — SalesInsight Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/chart.min.js') }}"></script>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container nav-inner">
+            <div class="nav-brand">
+                <svg viewBox="0 0 28 28" fill="none"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <div class="nav-links">
+                <a href="/">Platform</a>
+                <a href="/dashboard" style="color:var(--blue);">Dashboard</a>
+                <a href="/explorer">Data Explorer</a>
+            </div>
+            <div class="nav-actions">
+                <a href="/" class="btn btn-secondary btn-sm">← Back</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+
+        <!-- Page Header -->
+        <div class="page-header">
+            <div>
+                <div class="breadcrumb"><a href="/">Home</a> / <strong>Dashboard</strong></div>
+                <h2>Executive Dashboard</h2>
+            </div>
+            <button id="openUploadModal" class="btn btn-primary btn-sm">Upload New Data</button>
+        </div>
+
+        <!-- Empty State (shown when no data) -->
+        <div id="emptyState" style="display:none;">
+            <div style="text-align:center;padding:80px 20px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:40px;">
+                <div style="font-size:3rem;margin-bottom:16px;">📊</div>
+                <h3 style="margin-bottom:8px;color:var(--text);">No Data Available</h3>
+                <p style="color:var(--text-secondary);font-size:0.95rem;max-width:400px;margin:0 auto 24px;">Upload your Orders, Customers, and Products CSV files to generate analytics.</p>
+                <button id="openUploadModal4" class="btn btn-primary">Upload CSV Data</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Content (hidden when no data) -->
+        <div id="dashboardContent">
+
+        <!-- Filters -->
+        <div class="filters-bar fade-up">
+            <span class="filter-label">Filters:</span>
+            <select id="filterCategory" class="filter-select">
+                <option value="All">All Categories</option>
+            </select>
+            <select id="filterRegion" class="filter-select">
+                <option value="All">All Regions</option>
+            </select>
+        </div>
+
+        <!-- KPI Cards -->
+        <div class="kpi-grid fade-up">
+            <div class="kpi-card">
+                <div class="kpi-label">Total Revenue</div>
+                <div class="kpi-value revenue" id="kpiRevenue">₹0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Orders</div>
+                <div class="kpi-value orders" id="kpiOrders">0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Total Profit</div>
+                <div class="kpi-value profit" id="kpiProfit">₹0</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-label">Avg Order Value</div>
+                <div class="kpi-value" id="kpiAOV">₹0</div>
+            </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="charts-row fade-up">
+            <div class="chart-card">
+                <h3>Monthly Revenue Trend</h3>
+                <div class="chart-wrap"><canvas id="chartTrend"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Top 5 Products</h3>
+                <div class="chart-wrap"><canvas id="chartProducts"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="charts-row fade-up">
+            <div class="chart-card">
+                <h3>Top 5 Customers</h3>
+                <div class="chart-wrap"><canvas id="chartCustomers"></canvas></div>
+            </div>
+            <div class="chart-card">
+                <h3>Sales by Region</h3>
+                <div class="chart-wrap"><canvas id="chartRegion"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Chart Full Width -->
+        <div class="charts-row fade-up">
+            <div class="chart-card chart-full">
+                <h3>Revenue by Category</h3>
+                <div class="chart-wrap"><canvas id="chartCategory"></canvas></div>
+            </div>
+        </div>
+
+        <!-- Sample Output -->
+        <div class="fade-up" style="margin-bottom:40px;">
+            <h3 style="margin-bottom:12px;">Example Processed Record</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:16px;">The raw CSV row fully mapped to analytical dimensions after ETL processing.</p>
+            <div class="sample-block">
+                <div class="sample-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <pre><code id="sampleJson">// Loading processed data...</code></pre>
+            </div>
+        </div>
+
+        </div><!-- end dashboardContent -->
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-inner">
+            <div class="nav-brand" style="font-size:1rem;">
+                <svg viewBox="0 0 28 28" fill="none" style="width:20px;height:20px;"><rect width="12" height="12" rx="3" fill="#1B365D"/><rect x="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect y="14" width="12" height="12" rx="3" fill="#0052CC" opacity="0.6"/><rect x="14" y="14" width="12" height="12" rx="3" fill="#1B365D"/></svg>
+                SalesInsight
+            </div>
+            <span>&copy; 2026 SalesInsight Pipeline</span>
+        </div>
+    </footer>
+
+    <!-- Upload Modal -->
+    <div id="uploadModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <div class="modal-header">
+                <div>
+                    <h3>Run Data Pipeline</h3>
+                    <p class="modal-desc">Upload three CSV source files to re-process.</p>
+                </div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <form id="uploadForm">
+                <div class="form-group">
+                    <label>Orders CSV</label>
+                    <input type="file" id="ordersFile" accept=".csv" required>
+                </div>
+                <div class="form-group">
+                    <label>Customers CSV</label>
+                    <input type="file" id="customersFile" accept=".csv" required>
+                </div>
+                <div class="form-group">
+                    <label>Products CSV</label>
+                    <input type="file" id="productsFile" accept=".csv" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;" id="submitBtn">Execute Pipeline</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
