@@ -12,11 +12,12 @@ All ETL pipeline logic is in pipeline.py
 
 from flask import Flask, jsonify, render_template, request
 import os
+import shutil
 from database import (
     get_metrics, get_chart_data, get_sample_record,
-    get_filters, get_schema_table, get_status
+    get_filters, get_schema_table, get_status, db_exists
 )
-from pipeline import run_pipeline
+from pipeline import run_pipeline, run_single_pipeline
 
 app = Flask(__name__)
 
@@ -82,6 +83,35 @@ def upload_file():
         return jsonify({'error': str(e)}), 500
 
 
+@app.route('/api/upload-single', methods=['POST'])
+def upload_single_file():
+    """
+    Accept a single consolidated sales CSV file,
+    save it to disk, and execute the single-file ETL pipeline.
+
+    Returns:
+        JSON: {success: true, stats: {...}} or {error: "..."}
+    """
+    if 'sales_file' not in request.files:
+        return jsonify({'error': 'No file uploaded.'}), 400
+
+    sales = request.files['sales_file']
+
+    if sales.filename == '':
+        return jsonify({'error': 'Empty filename.'}), 400
+
+    # Save raw file to data/ directory
+    os.makedirs('data', exist_ok=True)
+    sales.save('data/raw_sales.csv')
+
+    # Execute the single-file ETL pipeline
+    try:
+        stats = run_single_pipeline()
+        return jsonify({'success': True, 'stats': stats})
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500
+
+
 # ══════════════════════════════════════════════════════════════
 # REST API ENDPOINTS
 # ══════════════════════════════════════════════════════════════
@@ -130,8 +160,32 @@ def status():
 
 
 # ══════════════════════════════════════════════════════════════
-# SERVER STARTUP
+# AUTO-INITIALIZATION & SERVER STARTUP
 # ══════════════════════════════════════════════════════════════
 
+def ensure_db_initialized():
+    """Seed the SQLite database with sample data if it doesn't exist yet."""
+    if not db_exists():
+        os.makedirs('data', exist_ok=True)
+        sample_orders = os.path.join('sample_data', 'orders.csv')
+        sample_cust = os.path.join('sample_data', 'customers.csv')
+        sample_prod = os.path.join('sample_data', 'products.csv')
+
+        if os.path.exists(sample_orders) and os.path.exists(sample_cust) and os.path.exists(sample_prod):
+            shutil.copy(sample_orders, 'data/raw_orders.csv')
+            shutil.copy(sample_cust, 'data/raw_customers.csv')
+            shutil.copy(sample_prod, 'data/raw_products.csv')
+            try:
+                run_pipeline()
+                print("Database auto-seeded successfully with sample data.")
+            except Exception as e:
+                print(f"Error seeding database on startup: {e}")
+
+# Run initialization check on module load (ensures database is ready for Gunicorn / WSGI)
+ensure_db_initialized()
+
+
 if __name__ == '__main__':
-    app.run(debug=True, port=5000)
+    port = int(os.environ.get('PORT', 5000))
+    debug = os.environ.get('FLASK_ENV') == 'development'
+    app.run(host='0.0.0.0', port=port, debug=debug)

@@ -26,7 +26,6 @@
                 <a href="#impact">Impact</a>
             </div>
             <div class="nav-actions">
-                <a href="/dashboard" class="btn btn-secondary btn-sm">Dashboard</a>
                 <button id="openUploadModal" class="btn btn-primary btn-sm">Upload Data</button>
             </div>
         </div>
@@ -41,7 +40,6 @@
                 <p class="subtext">Ingest fragmented CSV data from multiple sources, clean and transform it through an automated ETL pipeline, and serve structured analytics on a real-time dashboard.</p>
                 <div class="cta-group">
                     <button id="openUploadModal2" class="btn btn-primary btn-lg">Upload CSV Data</button>
-                    <a href="/dashboard" class="btn btn-outline btn-lg">View Dashboard →</a>
                 </div>
             </div>
         </div>
@@ -270,11 +268,35 @@
             <div class="modal-header">
                 <div>
                     <h3>Run Data Pipeline</h3>
-                    <p class="modal-desc">Upload your three CSV source files to execute the ETL pipeline.</p>
+                    <p class="modal-desc">Upload your sales data to execute the ETL pipeline.</p>
                 </div>
                 <button class="modal-close" id="closeModal">&times;</button>
             </div>
-            <form id="uploadForm">
+
+            <!-- Tab Switcher -->
+            <div class="upload-tabs" style="display:flex;gap:0;margin-bottom:20px;border-radius:8px;overflow:hidden;border:1px solid var(--border);">
+                <button class="upload-tab active" id="tabSingle" style="flex:1;padding:10px 16px;border:none;cursor:pointer;font-size:0.85rem;font-weight:600;font-family:inherit;transition:all 0.2s ease;background:var(--primary);color:#fff;">
+                    Single CSV
+                </button>
+                <button class="upload-tab" id="tabMultiple" style="flex:1;padding:10px 16px;border:none;cursor:pointer;font-size:0.85rem;font-weight:600;font-family:inherit;transition:all 0.2s ease;background:var(--surface);color:var(--text-muted);">
+                    Three CSVs
+                </button>
+            </div>
+
+            <!-- Tab 1: Single CSV Upload -->
+            <form id="singleUploadForm">
+                <div class="form-group">
+                    <label>Sales CSV <span style="color:var(--text-muted);font-weight:400;font-size:0.8rem;">(single consolidated file)</span></label>
+                    <input type="file" id="salesFile" accept=".csv" required>
+                    <p style="font-size:0.75rem;color:var(--text-muted);margin-top:6px;line-height:1.4;">
+                        Upload any sales dataset — the pipeline auto-detects columns like order_id, customer_name, product_name, price, quantity, date, category, state, etc.
+                    </p>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;margin-top:8px;" id="singleSubmitBtn">Execute Pipeline</button>
+            </form>
+
+            <!-- Tab 2: Three CSV Upload (hidden by default) -->
+            <form id="uploadForm" style="display:none;">
                 <div class="form-group">
                     <label>Orders CSV</label>
                     <input type="file" id="ordersFile" accept=".csv" required>

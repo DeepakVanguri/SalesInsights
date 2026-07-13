@@ -9,7 +9,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ── Upload Modal ─────────────────────────────────────
     const modal = document.getElementById('uploadModal');
     const form = document.getElementById('uploadForm');
+    const singleForm = document.getElementById('singleUploadForm');
     const submitBtn = document.getElementById('submitBtn');
+    const singleSubmitBtn = document.getElementById('singleSubmitBtn');
 
     function openModal() { if (modal) modal.style.display = 'flex'; }
     function closeModal() { if (modal) modal.style.display = 'none'; }
@@ -21,6 +23,62 @@ document.addEventListener('DOMContentLoaded', () => {
     if (closeBtn) closeBtn.addEventListener('click', closeModal);
     if (modal) modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
 
+    // ── Tab Switching ────────────────────────────────────
+    const tabSingle = document.getElementById('tabSingle');
+    const tabMultiple = document.getElementById('tabMultiple');
+
+    if (tabSingle && tabMultiple) {
+        tabSingle.addEventListener('click', () => {
+            tabSingle.style.background = 'var(--primary)';
+            tabSingle.style.color = '#fff';
+            tabMultiple.style.background = 'var(--surface)';
+            tabMultiple.style.color = 'var(--text-muted)';
+            if (singleForm) singleForm.style.display = 'block';
+            if (form) form.style.display = 'none';
+        });
+        tabMultiple.addEventListener('click', () => {
+            tabMultiple.style.background = 'var(--primary)';
+            tabMultiple.style.color = '#fff';
+            tabSingle.style.background = 'var(--surface)';
+            tabSingle.style.color = 'var(--text-muted)';
+            if (form) form.style.display = 'block';
+            if (singleForm) singleForm.style.display = 'none';
+        });
+    }
+
+    // ── Single CSV Upload Handler ────────────────────────
+    if (singleForm) {
+        singleForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const f = document.getElementById('salesFile').files[0];
+            if (!f) { alert('Please select a CSV file.'); return; }
+
+            singleSubmitBtn.textContent = 'Processing...';
+            singleSubmitBtn.disabled = true;
+
+            const fd = new FormData();
+            fd.append('sales_file', f);
+
+            try {
+                const res = await fetch('/api/upload-single', { method: 'POST', body: fd });
+                const data = await res.json();
+                if (data.success) {
+                    closeModal();
+                    window.location.href = '/dashboard';
+                } else {
+                    alert('Pipeline error: ' + (data.error || 'Unknown error'));
+                }
+            } catch (err) {
+                alert('Connection error. Is the server running?');
+            } finally {
+                singleSubmitBtn.textContent = 'Execute Pipeline';
+                singleSubmitBtn.disabled = false;
+                singleForm.reset();
+            }
+        });
+    }
+
+    // ── Three CSV Upload Handler ─────────────────────────
     if (form) {
         form.addEventListener('submit', async (e) => {
             e.preventDefault();

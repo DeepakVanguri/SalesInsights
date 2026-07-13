@@ -258,10 +258,23 @@ def get_sample_record():
     if not db_exists():
         return {}
 
+    # Dynamically check which columns are available
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute('PRAGMA table_info(sales_view)')
+    available_cols = {col[1] for col in cur.fetchall()}
+    conn.close()
+
+    # Build column list from what's available
+    desired_cols = ['order_id', 'customer_name', 'product_name', 'category',
+                    'city', 'state', 'order_date', 'revenue', 'profit']
+    select_cols = [c for c in desired_cols if c in available_cols]
+
+    if not select_cols:
+        return {}
+
     row = query_db(
-        'SELECT order_id, customer_name, product_name, category, '
-        'city, order_date, revenue, profit '
-        'FROM sales_view LIMIT 1',
+        f'SELECT {", ".join(select_cols)} FROM sales_view LIMIT 1',
         one=True
     )
     return dict(row) if row else {}
